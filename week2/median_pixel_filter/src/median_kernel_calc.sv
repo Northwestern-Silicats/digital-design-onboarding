@@ -5,16 +5,17 @@ module median_kernel_calc (
     output pixel_t pixel_o
 );
 
-  // TODO: Write a combinational block that calls the find_median_channel function on each color
-  // Pass in all kernel values => [0][0], [0][1], [1][0], [1][1]
-  // Re-combine the three function calls into one output pixel (pixel_o)
+  // Copy each kernel pixel into its own variable
+  pixel_t p00, p01, p10, p11;
+  assign p00 = kernel_i[0][0];
+  assign p01 = kernel_i[0][1];
+  assign p10 = kernel_i[1][0];
+  assign p11 = kernel_i[1][1];
 
   always_comb begin
-    pixel_o.red = find_median_channel(kernel_i[0][0].red, kernel_i[0][1].red, kernel_i[1][0].red, kernel_i[1][1].red);
-    pixel_o.green = find_median_channel(kernel_i[0][0].green, kernel_i[0][1].green, kernel_i[1][0].green, kernel_i[1][1].green);
-    pixel_o.blue = find_median_channel(kernel_i[0][0].blue, kernel_i[0][1].blue, kernel_i[1][0].blue, kernel_i[1][1].blue);
+    pixel_o.red   = pixel_pkg::find_median_channel(p00.red,   p01.red,   p10.red,   p11.red);
+    pixel_o.green = pixel_pkg::find_median_channel(p00.green, p01.green, p10.green, p11.green);
+    pixel_o.blue  = pixel_pkg::find_median_channel(p00.blue,  p01.blue,  p10.blue,  p11.blue);
   end
 
-    
-    
 endmodule
